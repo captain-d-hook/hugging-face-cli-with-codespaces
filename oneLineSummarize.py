@@ -70,13 +70,12 @@ def discover(directory):
     print(files)
 
 
-
 @cli.command("one-line-summarize-dir")
 @click.argument("directory", type=click.Path(exists=True))
 @click.option("--pattern", default=None, help="Regex pattern to match files")
 def one_line_summarize_dir(directory, pattern):
     """Summarizes a directory of files
-    
+
     Example:
     python oneLineSummarize.py one-line-summarize-dir /Volumes/SHARED/RecordedCourses
     """
@@ -96,6 +95,7 @@ def one_line_summarize_dir(directory, pattern):
         print(f"Summarized {file} in {end_summarize - start_summarize} seconds")
     end = time.time()
     print(f"Summarized {len(files)} files in {end - start} seconds")
+
 
 if __name__ == "__main__":
     cli()
